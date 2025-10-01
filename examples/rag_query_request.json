@@ -1,0 +1,16 @@
+{
+  "model_source": "fine_tuned",
+  "model_id": "job_abc123def456",
+  "query": "What are the key features of BERT?",
+  "context_docs": [
+    "BERT is a transformer-based model developed by Google for natural language processing.",
+    "BERT uses masked language modeling (MLM) and next sentence prediction (NSP) for pre-training.",
+    "BERT was introduced in 2018 and achieved state-of-the-art results on many NLP benchmarks.",
+    "BERT employs bidirectional training, which allows it to understand context from both directions.",
+    "The model comes in two variants: BERT-Base (110M parameters) and BERT-Large (340M parameters)."
+  ],
+  "top_k": 3,
+  "retrieval_method": "semantic",
+  "max_answer_length": 256,
+  "temperature": 0.7
+}
