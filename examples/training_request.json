@@ -1,0 +1,19 @@
+{
+  "user_id": "user_12345",
+  "model_name": "bert-base-uncased",
+  "dataset_path": "./data/train.csv",
+  "num_labels": 3,
+  "learning_rate": 2e-5,
+  "batch_size": 32,
+  "epochs": 5,
+  "optimizer_type": "AdamW",
+  "warmup_steps": 1000,
+  "weight_decay": 0.01,
+  "logging_steps": 50,
+  "save_strategy": "epoch",
+  "evaluation_strategy": "epoch",
+  "max_seq_length": 256,
+  "gradient_accumulation_steps": 1,
+  "fp16": false,
+  "seed": 42
+}

@@ -1,0 +1,16 @@
+{
+  "model_source": "huggingface",
+  "model_id": "bert-base-uncased",
+  "query": "How does machine learning work?",
+  "context_docs": [
+    "Machine learning is a subset of artificial intelligence that enables systems to learn from data.",
+    "Supervised learning uses labeled data to train models for predictions.",
+    "Unsupervised learning finds patterns in unlabeled data.",
+    "Deep learning uses neural networks with multiple layers to learn hierarchical representations.",
+    "Reinforcement learning trains agents through trial and error with rewards and penalties."
+  ],
+  "top_k": 5,
+  "retrieval_method": "hybrid",
+  "max_answer_length": 512,
+  "temperature": 0.8
+}
