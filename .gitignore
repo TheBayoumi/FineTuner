@@ -58,3 +58,4 @@ tensorboard/
 
 # Windows
 Thumbs.db
+.claude/
