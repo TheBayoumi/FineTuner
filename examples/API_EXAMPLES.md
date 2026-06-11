@@ -467,4 +467,4 @@ curl -X POST "http://localhost:8000/rag/query" \
 
 ---
 
-**All examples tested and production-ready. 🚀**
+**All examples runnable against a local server instance.**
