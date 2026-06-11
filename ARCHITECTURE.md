@@ -1,8 +1,8 @@
 # FineTuner Architecture Documentation
 
-**Enterprise-grade FastAPI server for model fine-tuning and RAG queries**
+**FastAPI server for fine-tuning Hugging Face sequence-classification models and running RAG queries.**
 
-Built by a world-class engineering team following production-grade standards.
+This document describes the system's internal architecture, request flows, and design decisions.
 
 ---
 

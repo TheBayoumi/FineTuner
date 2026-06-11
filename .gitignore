@@ -59,3 +59,5 @@ tensorboard/
 # Windows
 Thumbs.db
 .claude/
+# Local AI tool settings
+.claude/

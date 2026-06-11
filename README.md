@@ -1,20 +1,23 @@
 # FineTuner API
 
-**Production-grade FastAPI server for model fine-tuning and RAG queries.**
+**A FastAPI server for fine-tuning Hugging Face sequence-classification models and running RAG queries — built as a local/self-hosted workflow, not a hosted service.**
 
-Built by a world-class engineering team with expertise in API design, ML engineering, DevOps, and RAG systems.
+This is a personal portfolio project demonstrating model-adaptation engineering: dataset
+preparation, training configuration, background job tracking, evaluation metrics, and
+retrieval-augmented querying against the resulting models.
 
 ---
 
 ## 🚀 Features
 
-- **Asynchronous Fine-Tuning**: Background training with Hugging Face Trainer
-- **Comprehensive Hyperparameter Control**: Full control over optimizer, learning rate, batch size, epochs, and more
-- **Job Tracking**: Real-time status monitoring with metrics and progress tracking
+- **Asynchronous Fine-Tuning**: Background training of Hugging Face sequence-classification models with the `Trainer` API
+- **Hyperparameter Control**: Optimizer, learning rate, batch size, epochs, warmup, weight decay, and seed via the request payload
+- **Job Tracking**: Real-time status monitoring with metrics and progress via a custom `TrainerCallback`
+- **Evaluation Metrics**: Accuracy, precision, recall, and F1 computed during training via `compute_metrics`
 - **Dynamic Model Loading**: Load models from fine-tuned jobs, local storage, or Hugging Face Hub
-- **RAG Queries**: Retrieval-Augmented Generation with flexible retrieval methods
+- **RAG Queries**: BM25, semantic, and hybrid retrieval modes over provided context documents
 - **Model Distribution**: Local download or Hugging Face Hub upload
-- **Production-Ready**: Comprehensive logging, error handling, and crash recovery
+- **Structured Logging & Error Handling**: Multi-level logging and typed error responses throughout
 
 ---
 
@@ -90,7 +93,7 @@ Or use the built-in runner:
 python app/main.py
 ```
 
-### Production Mode
+### Multi-Worker Mode
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
 ```
@@ -376,40 +379,56 @@ For production deployment:
 
 ---
 
-## 🤝 Contributing
+## ⚠️ Limitations
 
-This codebase is production-ready and follows enterprise standards:
-- Modular architecture (separation of concerns)
-- Comprehensive type hints
-- Extensive inline documentation
-- Pydantic validation for all inputs
-- Robust error handling
-- Reproducible training (seed setting)
+- **Sequence classification only** — training targets `AutoModelForSequenceClassification`
+  (e.g., sentiment/intent/text classification). This is **not** an LLM instruction-tuning
+  or LoRA/PEFT framework.
+- **Not deployed anywhere** — this is a local workflow; there is no hosted instance,
+  load testing, or production deployment behind it.
+- **No authentication** — the API is open by default and intended for local or
+  private-network use only (see Security Notes above before exposing it).
+- **In-process job manager** — jobs are tracked in local files, not a distributed queue;
+  one machine, one worker model.
+- **RAG retrieval is in-memory per request** — context documents are supplied with the
+  query; there is no persistent vector database in this project.
+
+## 🖥️ Hardware & Resources
+
+- **CPU-only works** for small models (e.g., `distilbert-base-uncased`) and small datasets,
+  just slowly.
+- **A CUDA GPU is recommended** for anything beyond toy datasets; set
+  `CUDA_VISIBLE_DEVICES` in `.env`.
+- Disk usage grows under `./jobs` and `./models` with each training run — both are
+  gitignored and safe to clean.
+
+## 🔁 Reproducibility
+
+- **Seeds**: every training request accepts a `seed` (default 42), applied to Python,
+  NumPy, and PyTorch (`set_seed` in `training_service.py`).
+- **Pinned dependencies**: `requirements.txt` pins exact versions
+  (transformers 4.37.2, torch 2.1.2, datasets 2.16.1, etc.).
+- **Environment**: copy `.env.example` to `.env`; all defaults are documented there.
+- **Metrics**: evaluation metrics are computed identically across runs via
+  `compute_metrics`, so runs with the same seed, data, and config are comparable.
 
 ---
 
 ## 📄 License
 
-MIT License (or your preferred license)
+MIT License — see [LICENSE](LICENSE).
 
 ---
 
-## 🏆 Team
+## 🤖 Development Approach
 
-Built by a world-class engineering team:
-- **API Specialist**: FastAPI endpoints and Pydantic schemas
-- **ML Specialist**: Hugging Face Trainer integration
-- **DevOps Specialist**: Job management and infrastructure
-- **RAG Specialist**: Retrieval pipelines and model loading
+This project was developed using AI-assisted coding workflows, with architecture,
+scope, and review directed by the author ([@TheBayoumi](https://github.com/TheBayoumi)).
 
 ---
 
 ## 📞 Support
 
 For issues or questions:
-- GitHub Issues: (your-repo-url)
-- Documentation: http://localhost:8000/docs
-
----
-
-**Ready for production. Deploy with confidence. 🚀**
+- GitHub Issues: https://github.com/TheBayoumi/FineTuner/issues
+- Local API docs (when running): http://localhost:8000/docs
